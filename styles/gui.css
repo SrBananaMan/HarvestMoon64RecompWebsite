@@ -586,7 +586,7 @@ i {
 }
 
 .title {
-  font-family: var(--site-font, "Funhouse", "Space Grotesk", sans-serif);
+  font-family: var(--site-font, "Grandstander", "Space Grotesk", sans-serif);
   margin-top: 10px;
   margin-bottom: 10px;
   letter-spacing: 3px;

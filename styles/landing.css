@@ -1,13 +1,13 @@
 @font-face {
-  font-family: "Funhouse";
-  src: url("../fonts/funhouse.ttf") format("truetype");
+  font-family: "Grandstander";
+  src: url("../fonts/grandstander.ttf") format("truetype");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
-  --site-font: "Funhouse", "Space Grotesk", sans-serif;
+  --site-font: "Grandstander", "Space Grotesk", sans-serif;
   --bs-body-font-family: var(--site-font);
   --brand-green: #0f8d4a;
   --brand-green-dark: #065b2f;
@@ -31,6 +31,7 @@
 
 body {
   font-family: var(--site-font);
+  font-weight: 400;
   color: var(--ink);
   background:
     radial-gradient(circle at 15% 15%, rgba(8, 171, 88, 0.2), transparent 35%),
@@ -54,6 +55,7 @@ body {
 
 .site-navbar .navbar-brand {
   font-family: var(--site-font);
+  font-weight: 600;
   letter-spacing: 1px;
   color: #f3fbe8;
 }
@@ -107,6 +109,7 @@ body {
 
 .hero h1 {
   font-family: var(--site-font);
+  font-weight: 600;
   font-size: clamp(2.1rem, 6vw, 4rem);
   line-height: 1.06;
   margin-bottom: 1rem;
@@ -156,6 +159,7 @@ body {
 
 .section-block h2 {
   font-family: var(--site-font);
+  font-weight: 600;
   font-size: clamp(1.5rem, 3.2vw, 2.3rem);
   margin-bottom: 1rem;
 }
@@ -191,7 +195,7 @@ body {
 .feature-card p,
 .feature-card li {
   line-height: 1.6;
-  font-weight: 500;
+  font-weight: 400;
   text-shadow: none;
 }
 
@@ -234,6 +238,7 @@ body {
 .panel-card h3,
 .feature-card h3 {
   font-size: 1.1rem;
+  font-weight: 600;
   margin-bottom: 0.5rem;
   text-shadow: none;
 }

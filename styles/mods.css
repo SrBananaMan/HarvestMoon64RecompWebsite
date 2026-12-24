@@ -17,7 +17,8 @@
 }
 
 .page-hero h1 {
-  font-family: var(--site-font, "Funhouse", "Space Grotesk", sans-serif);
+  font-family: var(--site-font, "Grandstander", "Space Grotesk", sans-serif);
+  font-weight: 600;
   font-size: clamp(1.8rem, 5vw, 3rem);
   margin-bottom: 0.75rem;
 }
@@ -200,6 +201,7 @@
 
 .mod-header h3 {
   font-size: 0.9rem;
+  font-weight: 600;
   margin: 0;
   color: #f6ead2;
   line-height: 1.25;
@@ -299,7 +301,8 @@
 }
 
 .mod-modal-content .modal-title {
-  font-family: var(--site-font, "Funhouse", "Space Grotesk", sans-serif);
+  font-family: var(--site-font, "Grandstander", "Space Grotesk", sans-serif);
+  font-weight: 600;
   font-size: 1.2rem;
   color: #f6ead2;
 }
