@@ -1,6 +1,6 @@
-# DK64 Rekongpiled Website & Mod Registry
+# Harvest Moon 64: Recompiled Website & Mod Registry
 
-This repository hosts the [dk64recomp.com](https://dk64recomp.com) website the project home and mods page for the **DK64 Recompiled** project. However this is also the mod registry backend that publishes the JSON file for the recomp to query.
+This repository hosts the project home and mod registry for [Harvest Moon 64: Recompiled](https://github.com/HarvestMoon64Recomp/HarvestMoon64Recomp). It also publishes the JSON registry for the recomp to query.
 
 ---
 
@@ -12,15 +12,15 @@ config.json  ->  fetch_mods.py  ->  mods.json  -> published to the `html` branch
 
 1. Mod sources are defined in [`config.json`](config.json).
 2. The [`update_mods.yml`](.github/workflows/update_mods.yml) GitHub Actions workflow runs [`fetch_mods.py`](fetch_mods.py) on an hourly cron (and on every push to `main`).
-3. The script fetches the latest release data from each source, extracts metadata and thumbnails from `.nrm` / `.zip` assets, and writes `mods.json`.
-4. The workflow commits the site files and the freshly generated `mods.json`, then force-pushes them to the `html` branch, which is what's served at [dk64recomp.com](https://dk64recomp.com).
+3. The script fetches the latest release data from each source, extracts metadata and thumbnails from GitHub `.nrm` / `.zip` assets or the Harvest Moon 64 Thunderstore community, and writes `mods.json`.
+4. The workflow commits the site files and the freshly generated `mods.json`, then force-pushes them to the `html` branch, which is served by GitHub Pages.
 ---
 
 ## Mod Registry Setup
 
 ### 1. `config.json`
 
-Mod sources are configured in `config.json`:
+Mod sources are configured in `config.json`. The registry imports the Harvest Moon 64 Thunderstore community by default. Additional GitHub mods can be added manually:
 
 ```json
 {
@@ -37,8 +37,8 @@ Mod sources are configured in `config.json`:
   "thunderstore_sources": [
     {
       "enabled": true,
-      "community": "your-community-slug",
-      "game_id": "your_game_id",
+      "community": "harvest-moon-64-recompiled",
+      "game_id": "hm64",
       "filters": {
         "categories": [],
         "namespaces": []
@@ -69,7 +69,7 @@ Asset selection priority: `zip_containing_nrm` -> `nrm_file` -> any `.nrm` -> an
 | Field | Required | Description |
 |---|---|---|
 | `enabled` | No | Set to `false` to skip this source. Defaults to `true`. |
-| `community` | **Yes** | Thunderstore community slug (e.g. `dk64`). |
+| `community` | **Yes** | Thunderstore community slug (e.g. `harvest-moon-64-recompiled`). |
 | `game_id` | No | Game identifier to tag entries with. |
 | `filters.categories` | No | Allowlist of category names. Empty = all categories. |
 | `filters.namespaces` | No | Allowlist of package namespaces/owners. Empty = all namespaces. |

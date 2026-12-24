@@ -182,35 +182,18 @@ def main() -> None:
         categories = [c.lower() for c in filters.get("categories", [])]
         namespaces = [n.lower() for n in filters.get("namespaces", [])]
 
-        try:
-            package_url = f"{THUNDERSTORE_API}/c/{community}/api/v1/package/"
-            packages = requests.get(package_url, timeout=30)
-            packages.raise_for_status()
-            packages = packages.json()
-        except Exception:
-            try:
-                package_url = f"{THUNDERSTORE_API}/api/v1/package/?community_slug={community}"
-                packages = requests.get(package_url, timeout=30)
-                packages.raise_for_status()
-                packages = packages.json()
-                if isinstance(packages, dict):
-                    package_items = packages.get("results", [])
-                    package_list = []
-                    while True:
-                        if isinstance(packages, dict):
-                            package_items = packages.get("results", [])
-                            package_list.extend(package_items)
-                            next_url = packages.get("next")
-                            if not next_url:
-                                break
-                            packages = requests.get(next_url, timeout=30)
-                            packages.raise_for_status()
-                            packages = packages.json()
-                        else:
-                            break
-                    packages = package_list
-            except Exception:
-                continue
+
+        package_url = f"{THUNDERSTORE_API}/c/{community}/api/v1/package/"
+        packages = []
+        while package_url:
+            response = requests.get(package_url, timeout=30)
+            response.raise_for_status()
+            page = response.json()
+            if isinstance(page, list):
+                packages.extend(page)
+                break
+            packages.extend(page["results"])
+            package_url = page.get("next")
 
         for pkg in packages:
             if not include_nsfw and pkg.get("has_nsfw_content", False):
@@ -241,19 +224,30 @@ def main() -> None:
                 except Exception:
                     pass
 
-            description = latest.get("description", pkg.get("date_created", ""))
+            if not file_url:
+                continue
+
+            description = latest.get("description", "")
             icon_url = latest.get("icon", "")
             mod_id = f"{namespace}_{mod_name}".lower().replace("-", "_").replace(" ", "_")
+            pkg_tags = []
+            for category in pkg.get("categories", []):
+                tag = category.strip().lower().replace(" ", "-")
+                tag = {"quality-of-life": "qol", "texture-packs": "texture-pack", "game-modes": "game-mode", "features": "feature", "fixes": "fix", "dependencies": "dependency"}.get(tag, tag)
+                if tag in approved_tags and tag not in pkg_tags:
+                    pkg_tags.append(tag)
 
             all_mods[display_name] = {
                 "file_url": file_url,
                 "short_description": description,
+                "description": description,
                 "version": version,
                 "id": mod_id,
                 "game_id": game_id,
                 "tags": pkg_tags,
                 "thumbnail_url": icon_url,
-                "authors": ", ".join(pkg.get("authors", [])),
+                "authors": ", ".join(pkg.get("authors", [])) or namespace,
+                "repo_url": pkg.get("package_url") or f"{THUNDERSTORE_API}/c/{community}/p/{namespace}/{mod_name}/",
             }
 
     if args.validate:

@@ -1,4 +1,14 @@
+@font-face {
+  font-family: "Funhouse";
+  src: url("../fonts/funhouse.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
+  --site-font: "Funhouse", "Space Grotesk", sans-serif;
+  --bs-body-font-family: var(--site-font);
   --brand-green: #0f8d4a;
   --brand-green-dark: #065b2f;
   --ink: #f1f6f2;
@@ -20,7 +30,7 @@
 }
 
 body {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--site-font);
   color: var(--ink);
   background:
     radial-gradient(circle at 15% 15%, rgba(8, 171, 88, 0.2), transparent 35%),
@@ -29,9 +39,9 @@ body {
       rgba(255, 232, 127, 0.16),
       transparent 40%
     ),
-    linear-gradient(160deg, rgba(0, 18, 8, 0.94), rgba(1, 36, 17, 0.9)),
-    url("../img/bgfinal.webp");
-  background-size: cover, cover, cover, 420px;
+    linear-gradient(160deg, #132a1b, #29452a);
+
+  background-size: cover;
   background-attachment: fixed;
   margin: 0;
 }
@@ -43,7 +53,7 @@ body {
 }
 
 .site-navbar .navbar-brand {
-  font-family: "Bungee", sans-serif;
+  font-family: var(--site-font);
   letter-spacing: 1px;
   color: #f3fbe8;
 }
@@ -96,7 +106,7 @@ body {
 }
 
 .hero h1 {
-  font-family: "Bungee", sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(2.1rem, 6vw, 4rem);
   line-height: 1.06;
   margin-bottom: 1rem;
@@ -145,7 +155,7 @@ body {
 }
 
 .section-block h2 {
-  font-family: "Bungee", sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(1.5rem, 3.2vw, 2.3rem);
   margin-bottom: 1rem;
 }
@@ -171,8 +181,8 @@ body {
 }
 
 .feature-card {
-  background: rgba(28, 12, 12, 0.82);
-  border: 2px solid rgba(163, 93, 93, 0.32);
+  background: rgba(25, 39, 23, 0.9);
+  border: 2px solid rgba(170, 150, 88, 0.32);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
 }
 
@@ -192,7 +202,7 @@ body {
 
 .feature-card p,
 .feature-card li {
-  color: rgba(240, 224, 224, 0.94);
+  color: rgba(244, 239, 218, 0.94);
 }
 
 .panel-card a,
@@ -207,7 +217,7 @@ body {
 }
 
 .feature-card a {
-  color: #f0a37a;
+  color: #f4d77a;
   text-decoration-color: rgba(240, 163, 122, 0.7);
 }
 
@@ -217,7 +227,7 @@ body {
 }
 
 .feature-card a:hover {
-  color: #ffc39f;
+  color: #ffe29f;
   text-decoration-color: rgba(255, 195, 159, 0.9);
 }
 
@@ -233,7 +243,7 @@ body {
 }
 
 .feature-card h3 {
-  color: #f6d9d2;
+  color: #f6ead2;
 }
 
 .panel-card ol,
@@ -315,4 +325,13 @@ body {
   .hero {
     min-height: 78vh;
   }
+}
+
+.section-block { scroll-margin-top: 72px; }
+.feature-card code, .panel-card code { overflow-wrap: anywhere; }
+.feature-card a { overflow-wrap: anywhere; }
+.site-navbar .navbar-brand { font-size: clamp(.75rem, 2vw, 1.05rem); letter-spacing: 0; white-space: normal; }
+.section-block a:not(.btn) { color: #f4d77a; }
+@media (max-width: 480px) {
+  .site-navbar .navbar-brand { max-width: 75%; }
 }

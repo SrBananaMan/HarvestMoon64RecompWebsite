@@ -17,7 +17,7 @@
 }
 
 .page-hero h1 {
-  font-family: "Bungee", sans-serif;
+  font-family: var(--site-font, "Funhouse", "Space Grotesk", sans-serif);
   font-size: clamp(1.8rem, 5vw, 3rem);
   margin-bottom: 0.75rem;
 }
@@ -286,7 +286,7 @@
 }
 
 .mod-modal-content .modal-title {
-  font-family: "Bungee", sans-serif;
+  font-family: var(--site-font, "Funhouse", "Space Grotesk", sans-serif);
   font-size: 1.2rem;
   color: #f6ead2;
 }

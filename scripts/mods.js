@@ -41,6 +41,7 @@
     detail.download.target = "_blank";
     detail.download.rel = "noopener noreferrer";
     detail.repo.href = mod.repo_url;
+    detail.repo.classList.toggle("d-none", !mod.repo_url);
     detail.repo.target = "_blank";
     detail.repo.rel = "noopener noreferrer";
     detail.modal.show();
@@ -236,10 +237,10 @@
             author: mod.authors || "Unknown",
             version: mod.version || "",
             short_description: mod.short_description || "",
-            full_description: mod.description || "",
+            full_description: mod.description || mod.short_description || "",
             thumbnail: mod.thumbnail_url || mod.thumbnail_image || "",
             file_url: mod.file_url || "",
-            repo_url: getRepoUrl(mod.file_url),
+            repo_url: mod.repo_url || getRepoUrl(mod.file_url),
             tags,
           };
         })
