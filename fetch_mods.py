@@ -197,6 +197,8 @@ def main() -> None:
             package_url = page.get("next")
 
         for pkg in packages:
+            if pkg.get("is_deprecated", False):
+                continue
             if not include_nsfw and pkg.get("has_nsfw_content", False):
                 continue
             if namespaces and pkg.get("owner", "").lower() not in namespaces:
