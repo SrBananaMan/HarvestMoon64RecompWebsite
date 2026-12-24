@@ -22,6 +22,20 @@
     return fileUrl.substring(0, fileUrl.indexOf("/releases"));
   }
 
+  function getDisplayName(key, mod) {
+    if (mod.display_name) return mod.display_name;
+
+    const isThunderstore =
+      (mod.repo_url || "").includes("thunderstore.io/") ||
+      (mod.file_url || "").includes("thunderstore.io/") ||
+      (mod.authors && key.startsWith(`${mod.authors}/`));
+    if (isThunderstore) {
+      return key.split("/").pop().replace(/_/g, " ") || "Unknown Mod";
+    }
+
+    return key || "Unknown Mod";
+  }
+
   function showDetail(mod) {
     detail.title.textContent = mod.title;
     detail.img.src = mod.thumbnail || "img/Logo.png";
@@ -60,9 +74,11 @@
       <div class="mod-body">
         <div class="mod-header">
           <h3></h3>
+        </div>
+        <div class="mod-meta">
+          <p class="mod-author"></p>
           <span class="mod-version"></span>
         </div>
-        <p class="mod-author"></p>
         <p class="mod-desc"></p>
         <div class="mod-tags"></div>
       </div>
@@ -79,8 +95,7 @@
     card.querySelector("h3").textContent = mod.title;
     const author = mod.author || "";
     const authorEl = card.querySelector(".mod-author");
-    const suffix = author.length > 20 ? "..." : "";
-    authorEl.textContent = `by ${author.slice(0, 20)}${suffix}`;
+    authorEl.textContent = `by ${author}`;
     authorEl.title = author;
     card.querySelector(".mod-desc").textContent =
       mod.short_description || "No description provided.";
@@ -233,7 +248,7 @@
             : [];
           return {
             key,
-            title: key || "Unknown Mod",
+            title: getDisplayName(key, mod),
             author: mod.authors || "Unknown",
             version: mod.version || "",
             short_description: mod.short_description || "",

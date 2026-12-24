@@ -157,6 +157,7 @@ def main() -> None:
             short_desc = body.split("\n")[0].strip()
 
         all_mods[display_name] = {
+            "display_name": display_name,
             "file_url": file_url,
             "short_description": short_desc,
             "description": full_desc,
@@ -212,7 +213,8 @@ def main() -> None:
 
             mod_name = pkg.get("name", "Unknown")
             namespace = pkg.get("owner", "")
-            display_name = f"{namespace}/{mod_name}" if namespace else mod_name
+            package_key = f"{namespace}/{mod_name}" if namespace else mod_name
+            display_name = mod_name.replace("_", " ")
             version = latest.get("version_number", "0.0.0")
             raw_download_url = latest.get("download_url", "")
             file_url = raw_download_url
@@ -237,7 +239,8 @@ def main() -> None:
                 if tag in approved_tags and tag not in pkg_tags:
                     pkg_tags.append(tag)
 
-            all_mods[display_name] = {
+            all_mods[package_key] = {
+                "display_name": display_name,
                 "file_url": file_url,
                 "short_description": description,
                 "description": description,
