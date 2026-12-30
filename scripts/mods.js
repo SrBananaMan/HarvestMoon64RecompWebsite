@@ -12,7 +12,6 @@
     download: $("modDetailDownload"),
     repo: $("modDetailRepo"),
     share: $("modDetailShare"),
-    shareLink: $("modDetailShareLink"),
   };
 
   let mods = [];
@@ -61,30 +60,14 @@
     detail.repo.target = "_blank";
     detail.repo.rel = "noopener noreferrer";
     detail.share.textContent = "Copy link";
-    detail.shareLink.classList.add("d-none");
     detail.share.onclick = async () => {
       const url = new URL("mods.html", window.location.href);
       url.searchParams.set("mod", mod.id);
       try {
         await navigator.clipboard.writeText(url.href);
         detail.share.textContent = "Copied!";
-        detail.shareLink.classList.add("d-none");
       } catch {
-        detail.shareLink.value = url.href;
-        detail.shareLink.classList.remove("d-none");
-        detail.shareLink.focus();
-        detail.shareLink.select();
-        let copied = false;
-        try {
-          copied = document.execCommand("copy");
-        } catch {}
-        if (copied) {
-          detail.shareLink.classList.add("d-none");
-          detail.share.focus();
-          detail.share.textContent = "Copied!";
-        } else {
-          detail.share.textContent = "Copy manually";
-        }
+        window.prompt("Copy this mod link:", url.href);
       }
     };
     detail.modal.show();
