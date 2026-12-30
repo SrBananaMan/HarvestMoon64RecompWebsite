@@ -12,18 +12,56 @@
     "model-replacement",
     "game-mode"
   ],
-  "github_sources": [],
-  "thunderstore_sources": [
+  "github_sources": [
     {
       "enabled": true,
-      "community": "harvest-moon-64-recompiled",
-      "game_id": "hm64",
-      "filters": {
-        "include_nsfw": false,
-        "categories": [],
-        "namespaces": []
-      }
+      "repo": "SrBananaMan/HM64RecompMods",
+      "nrm_file": "auto_reel.nrm",
+      "tags": ["qol", "accessibility"]
+    },
+    {
+      "enabled": true,
+      "repo": "SrBananaMan/HM64RecompMods",
+      "nrm_file": "boot_options.nrm",
+      "tags": ["qol"]
+    },
+    {
+      "enabled": true,
+      "repo": "SrBananaMan/HM64RecompMods",
+      "nrm_file": "clock_speed.nrm",
+      "tags": ["feature", "casual"]
+    },
+    {
+      "enabled": true,
+      "repo": "SrBananaMan/HM64RecompMods",
+      "nrm_file": "fov_config.nrm",
+      "tags": ["feature", "qol"]
+    },
+    {
+      "enabled": true,
+      "repo": "SrBananaMan/HM64RecompMods",
+      "nrm_file": "skip_breakfast.nrm",
+      "tags": ["qol"]
+    },
+    {
+      "enabled": true,
+      "repo": "SrBananaMan/HM64RecompMods",
+      "nrm_file": "stats_display.nrm",
+      "tags": ["feature", "qol"]
+    },
+    {
+      "enabled": true,
+      "repo": "HarvestMoon64Recomp/HM64WinterWonderlandMod",
+      "nrm_file": "winter_wonderland.nrm",
+      "tags": ["game-mode"]
+    },
+    {
+      "enabled": true,
+      "repo": "HarvestMoon64Recomp/HarvestMoon64EnhancedMod",
+      "nrm_file": "enhanced.nrm",
+      "tags": ["qol"]
     }
   ],
+  "thunderstore_sources": [],
   "output_file": "mods.json"
 }
