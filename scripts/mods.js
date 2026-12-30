@@ -11,6 +11,7 @@
     tags: $("modDetailTags"),
     download: $("modDetailDownload"),
     repo: $("modDetailRepo"),
+    share: $("modDetailShare"),
   };
 
   let mods = [];
@@ -58,6 +59,17 @@
     detail.repo.classList.toggle("d-none", !mod.repo_url);
     detail.repo.target = "_blank";
     detail.repo.rel = "noopener noreferrer";
+    detail.share.textContent = "Copy link";
+    detail.share.onclick = async () => {
+      const url = new URL("mods.html", window.location.href);
+      url.searchParams.set("mod", mod.id);
+      try {
+        await navigator.clipboard.writeText(url.href);
+        detail.share.textContent = "Copied!";
+      } catch {
+        window.prompt("Copy this mod link:", url.href);
+      }
+    };
     detail.modal.show();
   }
 
@@ -248,6 +260,7 @@
             : [];
           return {
             key,
+            id: mod.id || key,
             title: getDisplayName(key, mod),
             author: mod.authors || "Unknown",
             version: mod.version || "",
@@ -266,6 +279,10 @@
       populateTagFilter();
       render(mods);
       updateCount(mods.length, mods.length);
+
+      const sharedId = new URLSearchParams(window.location.search).get("mod");
+      const sharedMod = mods.find((mod) => mod.id === sharedId);
+      if (sharedMod) showDetail(sharedMod);
     } catch (err) {
       console.error("Couldn't load mods.json:", err);
       $("modsCount").textContent = "";
